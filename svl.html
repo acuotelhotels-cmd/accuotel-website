@@ -1,51 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Accu Hotels Inn - SVL</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accuotel Inn SVL near Radisson Square, Indore. Send a direct stay enquiry.">
+  <title>Accuotel Inn SVL | Accuotel Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
 </head>
-<body>
-
-<header class="hotel-header">
-  <h1>Accu Hotels Inn – SVL</h1>
-  <p>Near Redisson Hotel Square, Malviya Petrol Pump, Indore</p>
-</header>
-
-<div class="amenities">
-  <h3>Hotel Amenities</h3>
-  <p>✔ Free WiFi ✔ Lift ✔ Parking ✔ 24x7 Reception ✔ Power Backup</p>
-</div>
-
-<img src="images/svl.jpg" class="hotel-banner">
-
-<h2 class="room-title">Available Rooms</h2>
-
-<div class="room-card">
-  <h3>Deluxe Room</h3>
-  <p>AC • WiFi • TV • Hot Water</p>
-  <p class="price">₹1,399 / night</p>
-
-  <div class="room-actions">
-    <a href="tel:9009690032" class="btn small">Call</a>
-    <a href="https://maps.google.com/?q=SVL+Hotel+Indore" target="_blank" class="btn outline small">Map</a>
-    <a href="https://wa.me/919009690032?text=Booking%20Deluxe%20Room%20at%20Accu%20Hotels%20SVL" class="btn whatsapp small">WhatsApp</a>
-  </div>
-</div>
-
-<div class="room-card">
-  <h3>Super Deluxe Room</h3>
-  <p>AC • WiFi • Balcony • Breakfast</p>
-  <p class="price">₹1,799 / night</p>
-
-  <div class="room-actions">
-    <a href="tel:9009690032" class="btn small">Call</a>
-    <a href="https://wa.me/919009690032?text=Booking%20Super%20Deluxe%20Room%20at%20Accu%20Hotels%20SVL" class="btn whatsapp small">WhatsApp</a>
-  </div>
-</div>
-
-<a href="index.html" class="back-btn">← Back to Hotels</a>
-
+<body class="hotel-page">
+<header class="site-header"><a class="brand" href="index.html" aria-label="Accuotel Hotels home"><img src="assets/images/logo.png" alt="Accuotel Hotels logo"><span><strong>Accuotel</strong><small>HOTELS</small></span></a><nav class="main-nav" aria-label="Main navigation"><a href="index.html#properties">All properties</a><a href="#enquiry">Booking enquiry</a><a href="index.html#contact">Contact</a></nav><a class="header-call" href="tel:+919009690032">Call 9009690032</a></header>
+<main>
+  <section class="detail-hero detail-hero-image" style="--detail-image:url('assets/images/svl1.jpg')"><div class="detail-hero-overlay"></div><div class="container detail-hero-content"><a class="back-link" href="index.html#properties">← All properties</a><p class="eyebrow">ACCUOTEL HOTELS · INDORE</p><h1>Accuotel Inn<br><em>SVL</em></h1><p>Near Radisson Square, Indore</p><a class="button button-gold" href="#enquiry">Enquire for a stay</a></div></section>
+  <section class="detail-body container"><div class="detail-main-copy"><p class="eyebrow eyebrow-dark">THE PROPERTY</p><h2>Stay at<br><em>Accuotel Inn SVL.</em></h2><p>Accuotel Inn SVL is located near Radisson Square in Indore.</p><p>Contact the Accuotel Hotels team for current room options, rates and availability.</p><div class="detail-facts"><div><span class="fact-label">LOCATION</span><strong>Near Radisson Square, Indore</strong></div><div><span class="fact-label">ROOM DETAILS</span><strong>Confirm with our team</strong></div></div></div><div class="detail-gallery"><img src="assets/images/svl2.jpg" alt="Accuotel Inn SVL room" loading="lazy"><img src="assets/images/svl3.jpg" alt="Accuotel Inn SVL interior" loading="lazy"></div></section>
+  <section id="enquiry" class="enquiry-section section-pad"><div class="container enquiry-layout"><div class="enquiry-copy"><p class="eyebrow">DIRECT ENQUIRY</p><h2>Enquire for<br><em>SVL.</em></h2><p>Send your preferred dates and guest details to our reservations team.</p><div class="enquiry-note"><span class="note-icon" aria-hidden="true">i</span><span>This is an enquiry, not a confirmed reservation. Our team will check availability and confirm booking details with you.</span></div></div>
+  <form class="booking-form" data-booking-form data-property-mode="fixed"><input type="hidden" name="hotel" value="Accuotel Inn SVL"><div class="form-heading"><h3>Booking enquiry</h3><p>Property: Accuotel Inn SVL</p></div>
+    <label>Guest name<input name="name" type="text" autocomplete="name" placeholder="Your full name" required></label><label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" minlength="10" maxlength="15" pattern="[+]?[0-9 ()-]{10,15}" placeholder="Your contact number" required></label>
+    <div class="form-row"><label>Check-in<input name="checkin" type="date" required></label><label>Check-out<input name="checkout" type="date" required></label></div><label>Guests<select name="guests" required><option value="1" selected>1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5+">5 or more</option></select></label>
+    <button class="button button-dark button-full" type="submit">Continue on WhatsApp <span aria-hidden="true">→</span></button><p class="form-feedback" data-form-feedback aria-live="polite"></p></form></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-layout"><div class="footer-brand"><a class="brand brand-light" href="index.html"><img src="assets/images/logo.png" alt=""><span><strong>Accuotel</strong><small>HOTELS</small></span></a><p>Accuotel Inn SVL · Indore</p></div><div class="footer-contact"><p class="footer-label">BOOKINGS & ENQUIRIES</p><a href="tel:+919009690032">+91 9009690032</a><a href="mailto:acuotelhotels@gmail.com">acuotelhotels@gmail.com</a></div></div><div class="container footer-bottom"><span>© <span data-current-year>2026</span> Accuotel Hotels</span><a href="index.html">Back to home ↑</a></div></footer>
 </body>
 </html>

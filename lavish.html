@@ -1,60 +1,24 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<title>Accuotel Inn Lavish Villa</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body {font-family: Arial; margin:0; background:#f5f5f5;}
-.header {background:#000; color:#fff; padding:15px; text-align:center;}
-.container {padding:15px;}
-.card {background:#fff; padding:15px; margin-bottom:15px; border-radius:8px;}
-.btn {background:#c9a45c; color:#fff; padding:10px 15px; text-decoration:none; border-radius:5px; display:inline-block; margin-top:10px;}
-.gallery img {width:100%; border-radius:8px; margin-bottom:10px;}
-</style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accuotel Inn Lavish Villa on Bombay Hospital Service Road, Vijay Nagar, Indore. Send a direct stay enquiry.">
+  <title>Accuotel Inn Lavish Villa | Accuotel Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
 </head>
-
-<body>
-
-<div class="header">
-<h2>Accuotel Inn Lavish Villa</h2>
-<p>Hotel in Vijay Nagar, Indore</p>
-</div>
-
-<div class="container">
-
-<div class="card">
-<h3>About Hotel</h3>
-<p>Comfortable stay near Bombay Hospital with clean rooms, 24x7 service and best location in Vijay Nagar Indore.</p>
-</div>
-
-<div class="card gallery">
-<h3>Room Gallery</h3>
-<img src="lavish1.jpg">
-<img src="lavish2.jpg">
-<img src="lavish3.jpg">
-</div>
-
-<div class="card">
-<h3>Available Rooms</h3>
-<p><b>Deluxe Room</b> – AC • WiFi • TV • Hot Water</p>
-<p><b>Super Deluxe Room</b> – Extra Space • AC • WiFi</p>
-</div>
-
-<div class="card">
-<h3>Book Now</h3>
-<a class="btn" href="tel:9009690032">Call Now</a>
-<a class="btn" href="https://wa.me/919009690032">WhatsApp</a>
-</div>
-
-<div class="card">
-<h3>Guest Reviews</h3>
-<p>⭐⭐⭐⭐⭐ Excellent stay & clean rooms</p>
-<p>⭐⭐⭐⭐⭐ Best hotel near Vijay Nagar</p>
-</div>
-
-<a href="index.html">← Back to Home</a>
-
-</div>
-
+<body class="hotel-page">
+<header class="site-header"><a class="brand" href="index.html" aria-label="Accuotel Hotels home"><img src="assets/images/logo.png" alt="Accuotel Hotels logo"><span><strong>Accuotel</strong><small>HOTELS</small></span></a><nav class="main-nav" aria-label="Main navigation"><a href="index.html#properties">All properties</a><a href="#enquiry">Booking enquiry</a><a href="index.html#contact">Contact</a></nav><a class="header-call" href="tel:+919009690032">Call 9009690032</a></header>
+<main>
+  <section class="detail-hero detail-hero-image" style="--detail-image:url('assets/images/lavish1.png')"><div class="detail-hero-overlay"></div><div class="container detail-hero-content"><a class="back-link" href="index.html#properties">← All properties</a><p class="eyebrow">ACCUOTEL HOTELS · INDORE</p><h1>Accuotel Inn<br><em>Lavish Villa</em></h1><p>Bombay Hospital Service Road, Vijay Nagar, Indore</p><a class="button button-gold" href="#enquiry">Enquire for a stay</a></div></section>
+  <section class="detail-body container"><div class="detail-main-copy"><p class="eyebrow eyebrow-dark">THE PROPERTY</p><h2>A stay at<br><em>Lavish Villa.</em></h2><p>Accuotel Inn Lavish Villa is located on Bombay Hospital Service Road in Vijay Nagar, Indore. An in-room refrigerator/minibar is available at this property.</p><p>For current room options, rates and availability, contact the Accuotel Hotels team directly.</p><div class="detail-facts"><div><span class="fact-label">LOCATION</span><strong>Vijay Nagar, Indore</strong></div><div><span class="fact-label">PROPERTY FEATURE</span><strong>In-room refrigerator/minibar</strong></div></div></div><div class="detail-gallery"><img src="assets/images/lavish2.png" alt="Accuotel Inn Lavish Villa interior" loading="lazy"><img src="assets/images/lavish3.png" alt="Accuotel Inn Lavish Villa room" loading="lazy"></div></section>
+  <section id="enquiry" class="enquiry-section section-pad"><div class="container enquiry-layout"><div class="enquiry-copy"><p class="eyebrow">DIRECT ENQUIRY</p><h2>Enquire for<br><em>Lavish Villa.</em></h2><p>Send your dates and guest details to our reservations team.</p><div class="enquiry-note"><span class="note-icon" aria-hidden="true">i</span><span>Submitting this form sends an enquiry only. The reservation is confirmed after our team checks availability and replies.</span></div></div>
+  <form class="booking-form" data-booking-form data-property-mode="fixed"><input type="hidden" name="hotel" value="Accuotel Inn Lavish Villa"><div class="form-heading"><h3>Booking enquiry</h3><p>Property: Accuotel Inn Lavish Villa</p></div>
+    <label>Guest name<input name="name" type="text" autocomplete="name" placeholder="Your full name" required></label><label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" minlength="10" maxlength="15" pattern="[+]?[0-9 ()-]{10,15}" placeholder="Your contact number" required></label>
+    <div class="form-row"><label>Check-in<input name="checkin" type="date" required></label><label>Check-out<input name="checkout" type="date" required></label></div><label>Guests<select name="guests" required><option value="1" selected>1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5+">5 or more</option></select></label>
+    <button class="button button-dark button-full" type="submit">Continue on WhatsApp <span aria-hidden="true">→</span></button><p class="form-feedback" data-form-feedback aria-live="polite"></p></form></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-layout"><div class="footer-brand"><a class="brand brand-light" href="index.html"><img src="assets/images/logo.png" alt=""><span><strong>Accuotel</strong><small>HOTELS</small></span></a><p>Accuotel Inn Lavish Villa · Indore</p></div><div class="footer-contact"><p class="footer-label">BOOKINGS & ENQUIRIES</p><a href="tel:+919009690032">+91 9009690032</a><a href="mailto:acuotelhotels@gmail.com">acuotelhotels@gmail.com</a></div></div><div class="container footer-bottom"><span>© <span data-current-year>2026</span> Accuotel Hotels</span><a href="index.html">Back to home ↑</a></div></footer>
 </body>
 </html>
