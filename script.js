@@ -48,4 +48,49 @@
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     });
   });
+  // Rotate the homepage hero through the three active hotel properties.
+  const heroImage = document.querySelector("[data-hero-slideshow]");
+  if (heroImage) {
+    const hotelSlides = [
+      { name: "Accuotel Inn Lavish Villa", image: "assets/images/lavish-exterior.webp", position: "center 52%" },
+      { name: "Accuotel Inn Saurabh", image: "assets/images/saurabh-exterior.webp", position: "center 38%" },
+      { name: "Accuotel Inn SVL", image: "assets/images/svl1.jpg", position: "center 50%" }
+    ];
+    const heroCaption = document.querySelector("[data-hero-caption]");
+    let activeSlide = Math.floor(Math.random() * hotelSlides.length);
+
+    // Preload the property photos to keep transitions smooth.
+    hotelSlides.forEach((slide) => {
+      const preload = new Image();
+      preload.src = slide.image;
+    });
+
+    const showHotelSlide = (slideIndex, immediate) => {
+      const slide = hotelSlides[slideIndex];
+      const applySlide = () => {
+        heroImage.style.backgroundImage = 'url("' + slide.image + '")';
+        heroImage.style.backgroundPosition = slide.position;
+        heroImage.setAttribute("aria-label", slide.name);
+        if (heroCaption) heroCaption.textContent = slide.name + " · Indore";
+        heroImage.style.opacity = "1";
+      };
+
+      if (immediate) {
+        applySlide();
+      } else {
+        heroImage.style.opacity = "0";
+        window.setTimeout(applySlide, 300);
+      }
+    };
+
+    // Pick a different starting property on each visit, then rotate every 6 seconds.
+    showHotelSlide(activeSlide, true);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.setInterval(() => {
+        activeSlide = (activeSlide + 1) % hotelSlides.length;
+        showHotelSlide(activeSlide, false);
+      }, 6000);
+    }
+  }
+
 })();

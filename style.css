@@ -24,7 +24,7 @@ a{color:inherit} img{display:block;max-width:100%}
 .header-call:hover{background:var(--red)}
 .hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden;background:var(--navy);color:#fff}
 .hero-image,.hero-shade{position:absolute;inset:0}
-.hero-image{background:url("assets/images/lavish1.png") center 52%/cover no-repeat;transform:scale(1.02)}
+.hero-image{background-image:url("assets/images/lavish-exterior.webp");background-position:center 52%;background-size:cover;background-repeat:no-repeat;transform:scale(1.02);opacity:1;transition:opacity .55s ease;will-change:opacity}
 .hero-shade{background:linear-gradient(90deg,rgba(9,22,38,.88),rgba(9,22,38,.66) 48%,rgba(9,22,38,.12)),linear-gradient(0deg,rgba(9,22,38,.28),transparent 45%)}
 .hero-content{position:relative;z-index:2;padding-block:110px}
 .eyebrow{margin:0 0 18px;color:var(--gold-light);font-size:10px;font-weight:700;letter-spacing:.24em}
@@ -139,3 +139,4 @@ h1 em,h2 em{color:var(--gold-light);font-style:normal}
   .detail-body{padding-top:65px;padding-bottom:65px}.detail-gallery{grid-template-columns:1fr}
   .detail-gallery img{height:230px}.detail-facts{grid-template-columns:1fr}
 }
+@media(prefers-reduced-motion:reduce){.hero-image{transition:none!important}}
