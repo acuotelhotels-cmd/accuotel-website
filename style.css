@@ -207,3 +207,6 @@ h1 em,h2 em{color:var(--gold-light);font-style:normal}
 .rate-live-panel small{display:block;color:var(--muted);font-size:10px;line-height:1.65}
 @media(max-width:850px){.rate-layout{grid-template-columns:1fr}.rate-heading h2{font-size:40px}}
 @media(max-width:560px){.rate-table th,.rate-table td{padding:11px 9px;font-size:10px}.rate-table th{font-size:9px}}
+
+.form-field-note{margin:-6px 0 14px;color:var(--muted);font-size:10px;line-height:1.6}
+.rate-extra-person{margin-top:16px}
