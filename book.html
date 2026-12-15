@@ -38,21 +38,20 @@
           <div><span>02</span><p>Enter dates, rooms and guest details.</p></div>
           <div><span>03</span><p>Our team checks availability and sends the rate and confirmation details.</p></div>
         </div>
-        <div class="booking-warning"><strong>Important</strong><p>This is a booking request, not an instant confirmed reservation. Room availability and rates are checked by our reservations team. No payment is collected on this page.</p></div>
+        <div class="booking-warning"><strong>Important</strong><p>This is a booking request, not an instant confirmed reservation. Our team checks availability against the hotel's reservation records and OTA inventory, confirms the final amount, then sends a written confirmation with a booking reference. Only that confirmation makes the booking confirmed. No payment is collected on this page.</p></div>
         <div class="booking-help"><span>Need help?</span><a href="tel:+919009690032">+91 9009690032</a><a href="mailto:acuotelhotels@gmail.com">acuotelhotels@gmail.com</a></div>
       </div>
       <form class="booking-form direct-booking-form" data-booking-form data-booking-mode="direct" data-property-mode="select">
-        <div class="form-heading"><h3>Your stay details</h3><p>Complete the fields to prepare your direct booking request.</p></div>
+        <div class="form-heading"><h3>Your stay details</h3><p>Select your property and meal plan to view the published rate.</p></div>
         <label>Choose hotel<select name="hotel" required><option value="" selected disabled>Select a property</option><option value="Accuotel Inn Lavish Villa">Accuotel Inn Lavish Villa</option><option value="Accuotel Inn Saurabh">Accuotel Inn Saurabh</option><option value="Accuotel Inn SVL">Accuotel Inn SVL</option></select></label>
+        <div class="form-row"><label>Room category<select name="roomCategory" required><option value="" selected disabled>Select hotel first</option></select></label><label>Meal plan<select name="mealPlan" required><option value="" selected disabled>Select room first</option></select></label></div>
+        <div class="rate-live-panel" aria-live="polite"><span class="rate-live-label">PUBLISHED RATE</span><strong data-rate-per-night>Select a hotel, room and meal plan</strong><p data-rate-estimate>Select stay dates and rooms to calculate an estimate.</p><small>Rates shown are per room per night for double occupancy. Additional-guest charges and applicable taxes, if any, are confirmed by our team.</small></div>
         <div class="form-row"><label>Check-in date<input name="checkin" type="date" required></label><label>Check-out date<input name="checkout" type="date" required></label></div>
         <div class="form-row">
           <label>Rooms<select name="rooms" required><option value="1" selected>1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option><option value="4">4 rooms</option><option value="5+">5 or more rooms</option></select></label>
-          <label>Room preference<select name="roomPreference" required><option value="Any available room" selected>Any available room</option><option value="Standard">Standard</option><option value="Deluxe">Deluxe</option></select></label>
-        </div>
-        <div class="form-row">
           <label>Adults<select name="adults" required><option value="1">1 adult</option><option value="2" selected>2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="5">5 adults</option><option value="6">6 adults</option><option value="7">7 adults</option><option value="8">8 adults</option><option value="9">9 adults</option><option value="10">10 adults</option><option value="11">11 adults</option><option value="12">12 adults</option></select></label>
-          <label>Children<select name="children" required><option value="0" selected>No children</option><option value="1">1 child</option><option value="2">2 children</option><option value="3">3 children</option><option value="4">4 children</option><option value="5">5 children</option><option value="6">6 children</option></select></label>
         </div>
+        <label>Children<select name="children" required><option value="0" selected>No children</option><option value="1">1 child</option><option value="2">2 children</option><option value="3">3 children</option><option value="4">4 children</option><option value="5">5 children</option><option value="6">6 children</option></select></label>
         <div class="form-divider"><span>Guest contact details</span></div>
         <label>Full name<input name="name" type="text" autocomplete="name" placeholder="Name of the lead guest" required></label>
         <div class="form-row">
@@ -60,7 +59,7 @@
           <label>Email (optional)<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
         </div>
         <label>Special requests (optional)<textarea name="specialRequests" rows="3" placeholder="Arrival time, room preference or any other request"></textarea></label>
-        <label class="booking-consent"><input type="checkbox" name="bookingConsent" value="yes" required><span>I understand this is a booking request. The reservation is confirmed only after Accuotel Hotels checks availability and confirms the rate.</span></label>
+        <label class="booking-consent"><input type="checkbox" name="bookingConsent" value="yes" required><span>I understand this is a booking request, not an instant reservation. The booking is confirmed only after Accuotel Hotels checks room availability, confirms the final price and sends a booking confirmation/reference.</span></label>
         <button class="button button-dark button-full" type="submit">Send booking request on WhatsApp <span aria-hidden="true">→</span></button>
         <p class="form-feedback" data-form-feedback aria-live="polite"></p>
       </form>
