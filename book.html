@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Send a direct booking request to Accuotel Hotels in Indore. Choose Lavish Villa, Saurabh or SVL and share your stay details.">
+  <meta name="theme-color" content="#13243a">
+  <title>Book Direct | Accuotel Hotels Indore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top" class="booking-page">
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Accuotel Hotels home"><img src="assets/images/logo.png" alt="Accuotel Hotels logo"><span><strong>Accuotel</strong><small>HOTELS</small></span></a>
+  <nav class="main-nav" aria-label="Main navigation"><a href="index.html#properties">Our Properties</a><a href="index.html#contact">Contact</a></nav>
+  <a class="header-call" href="tel:+919009690032">Call 9009690032</a>
+</header>
+<main>
+  <section class="booking-page-hero">
+    <div class="container booking-page-hero-inner">
+      <a class="back-link" href="index.html#properties">← All properties</a>
+      <p class="eyebrow">DIRECT BOOKING REQUEST · INDORE</p>
+      <h1>Book your stay<br><em>with Accuotel.</em></h1>
+      <p>Choose a property and share your stay details. Our reservations team will check availability and confirm the current rate with you directly.</p>
+    </div>
+  </section>
+  <section class="booking-page-section section-pad">
+    <div class="container booking-page-layout">
+      <div class="booking-page-aside">
+        <p class="eyebrow eyebrow-dark">THREE PROPERTIES · ONE TEAM</p>
+        <h2>Make a direct<br><em>booking request.</em></h2>
+        <p>Send your request to Accuotel Hotels without going through an OTA. The team will respond to you directly.</p>
+        <div class="booking-benefits">
+          <div><span>01</span><p>Choose your preferred Accuotel hotel.</p></div>
+          <div><span>02</span><p>Enter dates, rooms and guest details.</p></div>
+          <div><span>03</span><p>Our team checks availability and sends the rate and confirmation details.</p></div>
+        </div>
+        <div class="booking-warning"><strong>Important</strong><p>This is a booking request, not an instant confirmed reservation. Room availability and rates are checked by our reservations team. No payment is collected on this page.</p></div>
+        <div class="booking-help"><span>Need help?</span><a href="tel:+919009690032">+91 9009690032</a><a href="mailto:acuotelhotels@gmail.com">acuotelhotels@gmail.com</a></div>
+      </div>
+      <form class="booking-form direct-booking-form" data-booking-form data-booking-mode="direct" data-property-mode="select">
+        <div class="form-heading"><h3>Your stay details</h3><p>Complete the fields to prepare your direct booking request.</p></div>
+        <label>Choose hotel<select name="hotel" required><option value="" selected disabled>Select a property</option><option value="Accuotel Inn Lavish Villa">Accuotel Inn Lavish Villa</option><option value="Accuotel Inn Saurabh">Accuotel Inn Saurabh</option><option value="Accuotel Inn SVL">Accuotel Inn SVL</option></select></label>
+        <div class="form-row"><label>Check-in date<input name="checkin" type="date" required></label><label>Check-out date<input name="checkout" type="date" required></label></div>
+        <div class="form-row">
+          <label>Rooms<select name="rooms" required><option value="1" selected>1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option><option value="4">4 rooms</option><option value="5+">5 or more rooms</option></select></label>
+          <label>Room preference<select name="roomPreference" required><option value="Any available room" selected>Any available room</option><option value="Standard">Standard</option><option value="Deluxe">Deluxe</option></select></label>
+        </div>
+        <div class="form-row">
+          <label>Adults<select name="adults" required><option value="1">1 adult</option><option value="2" selected>2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="5">5 adults</option><option value="6">6 adults</option><option value="7">7 adults</option><option value="8">8 adults</option><option value="9">9 adults</option><option value="10">10 adults</option><option value="11">11 adults</option><option value="12">12 adults</option></select></label>
+          <label>Children<select name="children" required><option value="0" selected>No children</option><option value="1">1 child</option><option value="2">2 children</option><option value="3">3 children</option><option value="4">4 children</option><option value="5">5 children</option><option value="6">6 children</option></select></label>
+        </div>
+        <div class="form-divider"><span>Guest contact details</span></div>
+        <label>Full name<input name="name" type="text" autocomplete="name" placeholder="Name of the lead guest" required></label>
+        <div class="form-row">
+          <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" minlength="10" maxlength="15" pattern="[+]?[0-9 ()-]{10,15}" placeholder="Your contact number" required></label>
+          <label>Email (optional)<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        </div>
+        <label>Special requests (optional)<textarea name="specialRequests" rows="3" placeholder="Arrival time, room preference or any other request"></textarea></label>
+        <label class="booking-consent"><input type="checkbox" name="bookingConsent" value="yes" required><span>I understand this is a booking request. The reservation is confirmed only after Accuotel Hotels checks availability and confirms the rate.</span></label>
+        <button class="button button-dark button-full" type="submit">Send booking request on WhatsApp <span aria-hidden="true">→</span></button>
+        <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-layout"><div class="footer-brand"><a class="brand brand-light" href="index.html"><img src="assets/images/logo.png" alt=""><span><strong>Accuotel</strong><small>HOTELS</small></span></a><p>Hospitality management · Indore, Madhya Pradesh</p></div><div class="footer-contact"><p class="footer-label">BOOKINGS & ENQUIRIES</p><a href="tel:+919009690032">+91 9009690032</a><a href="mailto:acuotelhotels@gmail.com">acuotelhotels@gmail.com</a></div></div>
+  <div class="container footer-bottom"><span>© <span data-current-year>2026</span> Accuotel Hotels</span><a href="index.html">Back to home ↑</a></div>
+</footer>
+</body>
+</html>

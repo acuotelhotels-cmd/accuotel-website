@@ -4,6 +4,14 @@
   const today = new Date();
   const todayString = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
   document.querySelectorAll("[data-current-year]").forEach((node) => { node.textContent = String(new Date().getFullYear()); });
+  const bookingUrlParams = new URLSearchParams(window.location.search);
+  const bookingHotelParam = bookingUrlParams.get("hotel");
+  document.querySelectorAll('[data-booking-mode="direct"] select[name="hotel"]').forEach((select) => {
+    if (bookingHotelParam && Array.from(select.options).some((option) => option.value === bookingHotelParam)) {
+      select.value = bookingHotelParam;
+    }
+  });
+
   document.querySelectorAll("[data-booking-form]").forEach((form) => {
     const checkin = form.elements.namedItem("checkin");
     const checkout = form.elements.namedItem("checkout");
@@ -33,18 +41,48 @@
       if (phoneDigits.length < 10 || phoneDigits.length > 15) { if (feedback) feedback.textContent = "Please enter a valid mobile number."; return; }
       if (arrival < todayString) { if (feedback) feedback.textContent = "Check-in date cannot be in the past."; return; }
       if (departure <= arrival) { if (feedback) feedback.textContent = "Check-out must be after check-in."; return; }
-      const message = [
-        "Hello Accuotel Hotels, I would like to enquire about a stay.",
-        "Hotel: " + hotel,
-        "Guest name: " + name,
-        "Mobile: " + phone,
-        "Check-in: " + arrival,
-        "Check-out: " + departure,
-        "Guests: " + guests,
-        "Please confirm availability and booking details."
-      ].join("\n");
+
+      let message;
+      if (form.dataset.bookingMode === "direct") {
+        const rooms = String(values.get("rooms") || "");
+        const roomPreference = String(values.get("roomPreference") || "Any available room");
+        const adults = String(values.get("adults") || "");
+        const children = String(values.get("children") || "0");
+        const email = String(values.get("email") || "").trim();
+        const specialRequests = String(values.get("specialRequests") || "").trim();
+        const consent = values.get("bookingConsent") === "yes";
+        if (!rooms || !adults || children === "") { if (feedback) feedback.textContent = "Please complete room and guest details."; return; }
+        if (!consent) { if (feedback) feedback.textContent = "Please confirm that you understand the booking request process."; return; }
+        message = [
+          "DIRECT BOOKING REQUEST — ACCUOTEL HOTELS",
+          "Hotel: " + hotel,
+          "Check-in: " + arrival,
+          "Check-out: " + departure,
+          "Rooms requested: " + rooms,
+          "Room preference: " + roomPreference,
+          "Adults: " + adults,
+          "Children: " + children,
+          "Lead guest: " + name,
+          "Mobile: " + phone,
+          email ? "Email: " + email : "",
+          specialRequests ? "Special requests: " + specialRequests : "",
+          "",
+          "Please check live availability, share the applicable rate and confirm the reservation. I understand this request is not confirmed until Accuotel Hotels replies."
+        ].filter(Boolean).join("\n");
+      } else {
+        message = [
+          "Hello Accuotel Hotels, I would like to enquire about a stay.",
+          "Hotel: " + hotel,
+          "Guest name: " + name,
+          "Mobile: " + phone,
+          "Check-in: " + arrival,
+          "Check-out: " + departure,
+          "Guests: " + guests,
+          "Please confirm availability and booking details."
+        ].join("\n");
+      }
       const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-      if (feedback) feedback.textContent = "Opening WhatsApp with your enquiry details…";
+      if (feedback) feedback.textContent = form.dataset.bookingMode === "direct" ? "Opening WhatsApp with your booking request…" : "Opening WhatsApp with your enquiry details…";
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     });
   });
