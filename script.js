@@ -1,134 +1,134 @@
 (function () {
   "use strict";
   const WHATSAPP_NUMBER = "919009690032";
-  const today = new Date();
-  const todayString = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
-  document.querySelectorAll("[data-current-year]").forEach((node) => { node.textContent = String(new Date().getFullYear()); });
-  const bookingUrlParams = new URLSearchParams(window.location.search);
-  const bookingHotelParam = bookingUrlParams.get("hotel");
-  document.querySelectorAll('[data-booking-mode="direct"] select[name="hotel"]').forEach((select) => {
-    if (bookingHotelParam && Array.from(select.options).some((option) => option.value === bookingHotelParam)) {
-      select.value = bookingHotelParam;
-    }
-  });
+  const RATE_CONFIG = {
+    "Accuotel Inn Lavish Villa": { rooms: { "Deluxe": { "EP - Room only": 1200, "CP - Breakfast": 1500 } } },
+    "Accuotel Inn Saurabh": { rooms: {
+      "Deluxe": { "EP - Room only": 1100, "CP - Breakfast": 1350 },
+      "Family": { "EP - Room only": 1500, "CP - Breakfast": 2100 }
+    } },
+    "Accuotel Inn SVL": { rooms: { "Deluxe": { "Rate on request": null } } }
+  };
+  const formatINR = (n) => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
+  const toDateString = (d) => [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+  const todayString = toDateString(new Date());
+  document.querySelectorAll("[data-current-year]").forEach(n=>{n.textContent=String(new Date().getFullYear());});
+  const params = new URLSearchParams(window.location.search);
+  const hotelParam = params.get("hotel");
 
-  document.querySelectorAll("[data-booking-form]").forEach((form) => {
-    const checkin = form.elements.namedItem("checkin");
-    const checkout = form.elements.namedItem("checkout");
-    const feedback = form.querySelector("[data-form-feedback]");
-    if (checkin) checkin.min = todayString;
-    if (checkout) checkout.min = todayString;
-    if (checkin && checkout) {
-      checkin.addEventListener("change", () => {
-        checkout.min = checkin.value || todayString;
-        if (checkout.value && checkin.value && checkout.value <= checkin.value) checkout.value = "";
-      });
-    }
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const values = new FormData(form);
-      const name = String(values.get("name") || "").trim();
-      const phone = String(values.get("phone") || "").trim();
-      const hotel = form.dataset.propertyMode === "fixed"
-        ? String(form.querySelector('input[name="hotel"]')?.value || "").trim()
-        : String(values.get("hotel") || "").trim();
-      const arrival = String(values.get("checkin") || "");
-      const departure = String(values.get("checkout") || "");
-      const guests = String(values.get("guests") || "");
-      const phoneDigits = phone.replace(/\D/g, "");
-      if (!hotel) { if (feedback) feedback.textContent = "Please select a hotel."; return; }
-      if (phoneDigits.length < 10 || phoneDigits.length > 15) { if (feedback) feedback.textContent = "Please enter a valid mobile number."; return; }
-      if (arrival < todayString) { if (feedback) feedback.textContent = "Check-in date cannot be in the past."; return; }
-      if (departure <= arrival) { if (feedback) feedback.textContent = "Check-out must be after check-in."; return; }
-
-      let message;
-      if (form.dataset.bookingMode === "direct") {
-        const rooms = String(values.get("rooms") || "");
-        const roomPreference = String(values.get("roomPreference") || "Any available room");
-        const adults = String(values.get("adults") || "");
-        const children = String(values.get("children") || "0");
-        const email = String(values.get("email") || "").trim();
-        const specialRequests = String(values.get("specialRequests") || "").trim();
-        const consent = values.get("bookingConsent") === "yes";
-        if (!rooms || !adults || children === "") { if (feedback) feedback.textContent = "Please complete room and guest details."; return; }
-        if (!consent) { if (feedback) feedback.textContent = "Please confirm that you understand the booking request process."; return; }
-        message = [
-          "DIRECT BOOKING REQUEST — ACCUOTEL HOTELS",
-          "Hotel: " + hotel,
-          "Check-in: " + arrival,
-          "Check-out: " + departure,
-          "Rooms requested: " + rooms,
-          "Room preference: " + roomPreference,
-          "Adults: " + adults,
-          "Children: " + children,
-          "Lead guest: " + name,
-          "Mobile: " + phone,
-          email ? "Email: " + email : "",
-          specialRequests ? "Special requests: " + specialRequests : "",
-          "",
-          "Please check live availability, share the applicable rate and confirm the reservation. I understand this request is not confirmed until Accuotel Hotels replies."
-        ].filter(Boolean).join("\n");
-      } else {
-        message = [
-          "Hello Accuotel Hotels, I would like to enquire about a stay.",
-          "Hotel: " + hotel,
-          "Guest name: " + name,
-          "Mobile: " + phone,
-          "Check-in: " + arrival,
-          "Check-out: " + departure,
-          "Guests: " + guests,
-          "Please confirm availability and booking details."
-        ].join("\n");
-      }
-      const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-      if (feedback) feedback.textContent = form.dataset.bookingMode === "direct" ? "Opening WhatsApp with your booking request…" : "Opening WhatsApp with your enquiry details…";
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    });
-  });
-  // Rotate the homepage hero through the three active hotel properties.
-  const heroImage = document.querySelector("[data-hero-slideshow]");
-  if (heroImage) {
-    const hotelSlides = [
-      { name: "Accuotel Inn Lavish Villa", image: "assets/images/lavish-exterior.webp", position: "center 52%" },
-      { name: "Accuotel Inn Saurabh", image: "assets/images/saurabh-exterior.webp", position: "center 38%" },
-      { name: "Accuotel Inn SVL", image: "assets/images/svl1.jpg", position: "center 50%" }
-    ];
-    const heroCaption = document.querySelector("[data-hero-caption]");
-    let activeSlide = Math.floor(Math.random() * hotelSlides.length);
-
-    // Preload the property photos to keep transitions smooth.
-    hotelSlides.forEach((slide) => {
-      const preload = new Image();
-      preload.src = slide.image;
-    });
-
-    const showHotelSlide = (slideIndex, immediate) => {
-      const slide = hotelSlides[slideIndex];
-      const applySlide = () => {
-        heroImage.style.backgroundImage = 'url("' + slide.image + '")';
-        heroImage.style.backgroundPosition = slide.position;
-        heroImage.setAttribute("aria-label", slide.name);
-        if (heroCaption) heroCaption.textContent = slide.name + " · Indore";
-        heroImage.style.opacity = "1";
-      };
-
-      if (immediate) {
-        applySlide();
-      } else {
-        heroImage.style.opacity = "0";
-        window.setTimeout(applySlide, 300);
-      }
+  document.querySelectorAll("[data-booking-form]").forEach(form=>{
+    const checkin=form.elements.namedItem("checkin"), checkout=form.elements.namedItem("checkout");
+    const feedback=form.querySelector("[data-form-feedback]");
+    const direct=form.dataset.bookingMode==="direct";
+    const hotelSelect=form.elements.namedItem("hotel");
+    const roomSelect=form.elements.namedItem("roomCategory");
+    const mealSelect=form.elements.namedItem("mealPlan");
+    const rateLabel=form.querySelector("[data-rate-per-night]");
+    const estimateLabel=form.querySelector("[data-rate-estimate]");
+    if(checkin)checkin.min=todayString;
+    if(checkout)checkout.min=todayString;
+    const nightsCount=()=>{
+      if(!checkin?.value||!checkout?.value)return 0;
+      const [y1,m1,d1]=checkin.value.split("-").map(Number),[y2,m2,d2]=checkout.value.split("-").map(Number);
+      return Math.round((Date.UTC(y2,m2-1,d2)-Date.UTC(y1,m1-1,d1))/86400000);
     };
-
-    // Pick a different starting property on each visit, then rotate every 6 seconds.
-    showHotelSlide(activeSlide, true);
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.setInterval(() => {
-        activeSlide = (activeSlide + 1) % hotelSlides.length;
-        showHotelSlide(activeSlide, false);
-      }, 6000);
+    const setOpts=(select,values,placeholder)=>{
+      if(!select)return;
+      select.replaceChildren();
+      const first=document.createElement("option");first.value="";first.textContent=placeholder;first.disabled=true;first.selected=true;select.appendChild(first);
+      values.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;select.appendChild(o);});
+    };
+    const currentRate=()=>RATE_CONFIG[hotelSelect?.value||""]?.rooms?.[roomSelect?.value||""]?.[mealSelect?.value||""]??null;
+    const updatePrice=()=>{
+      if(!direct)return;
+      if(!hotelSelect?.value||!roomSelect?.value||!mealSelect?.value){
+        if(rateLabel)rateLabel.textContent="Select a hotel, room and meal plan";
+        if(estimateLabel)estimateLabel.textContent="Select stay dates and rooms to calculate an estimate.";
+        return;
+      }
+      const rate=currentRate();
+      if(rate===null){
+        if(rateLabel)rateLabel.textContent="Current rate on request";
+        if(estimateLabel)estimateLabel.textContent="Our team will quote the current SVL rate before confirming the booking.";
+        return;
+      }
+      if(rateLabel)rateLabel.textContent=formatINR(rate)+" / room / night";
+      const nights=nightsCount(),rv=String(form.elements.namedItem("rooms")?.value||"1"),rc=rv==="5+"?5:Number(rv);
+      if(nights>0){if(estimateLabel)estimateLabel.textContent="Estimated base total: "+formatINR(rate*nights*rc)+" for "+nights+" night(s), "+rv+" room(s). Final price is subject to team confirmation.";}
+      else if(estimateLabel)estimateLabel.textContent="Select check-in and check-out dates to calculate your estimated stay total.";
+    };
+    const updateMeals=()=>{
+      if(!direct||!hotelSelect||!roomSelect||!mealSelect)return;
+      const plans=Object.keys(RATE_CONFIG[hotelSelect.value]?.rooms?.[roomSelect.value]||{});
+      setOpts(mealSelect,plans,"Select a meal plan");
+      if(plans.length===1)mealSelect.value=plans[0];
+      updatePrice();
+    };
+    const updateRooms=()=>{
+      if(!direct||!hotelSelect||!roomSelect||!mealSelect)return;
+      const rooms=Object.keys(RATE_CONFIG[hotelSelect.value]?.rooms||{});
+      setOpts(roomSelect,rooms,"Select a room category");setOpts(mealSelect,[],"Select room first");
+      if(rooms.length===1)roomSelect.value=rooms[0];
+      if(roomSelect.value)updateMeals();else updatePrice();
+    };
+    if(direct&&hotelSelect){
+      hotelSelect.addEventListener("change",updateRooms);
+      roomSelect?.addEventListener("change",updateMeals);mealSelect?.addEventListener("change",updatePrice);
+      form.elements.namedItem("rooms")?.addEventListener("change",updatePrice);
+      if(hotelParam&&Array.from(hotelSelect.options).some(o=>o.value===hotelParam))hotelSelect.value=hotelParam;
+      if(hotelSelect.value)updateRooms();
     }
-  }
+    if(checkin&&checkout){
+      checkin.addEventListener("change",()=>{checkout.min=checkin.value||todayString;if(checkout.value&&checkin.value&&checkout.value<=checkin.value)checkout.value="";updatePrice();});
+      checkout.addEventListener("change",updatePrice);
+    }
+    form.addEventListener("submit",event=>{
+      event.preventDefault();if(!form.reportValidity())return;
+      const values=new FormData(form),name=String(values.get("name")||"").trim(),phone=String(values.get("phone")||"").trim();
+      const hotel=form.dataset.propertyMode==="fixed"?String(form.querySelector('input[name="hotel"]')?.value||"").trim():String(values.get("hotel")||"").trim();
+      const arrival=String(values.get("checkin")||""),departure=String(values.get("checkout")||""),digits=phone.replace(/\D/g,"");
+      if(!hotel){if(feedback)feedback.textContent="Please select a hotel.";return;}
+      if(digits.length<10||digits.length>15){if(feedback)feedback.textContent="Please enter a valid mobile number.";return;}
+      if(arrival<todayString){if(feedback)feedback.textContent="Check-in date cannot be in the past.";return;}
+      if(departure<=arrival){if(feedback)feedback.textContent="Check-out must be after check-in.";return;}
+      let message;
+      if(direct){
+        const rooms=String(values.get("rooms")||""),category=String(values.get("roomCategory")||""),plan=String(values.get("mealPlan")||"");
+        const adults=String(values.get("adults")||""),children=String(values.get("children")||"0");
+        const email=String(values.get("email")||"").trim(),special=String(values.get("specialRequests")||"").trim();
+        if(!rooms||!category||!plan||!adults){if(feedback)feedback.textContent="Please complete room and guest details.";return;}
+        if(values.get("bookingConsent")!=="yes"){if(feedback)feedback.textContent="Please confirm the booking request process.";return;}
+        const rate=currentRate(),nights=nightsCount(),roomCount=rooms==="5+"?5:Number(rooms);
+        const rateText=rate===null?"Current rate to be quoted by Accuotel team":formatINR(rate)+" per room per night";
+        const estimate=rate===null||!nights?"To be quoted by Accuotel team":formatINR(rate*nights*roomCount)+" base estimate for "+nights+" night(s), "+rooms+" room(s)";
+        message=[
+          "DIRECT BOOKING REQUEST — ACCUOTEL HOTELS","Hotel: "+hotel,"Room category: "+category,"Meal plan: "+plan,"Rate: "+rateText,"Estimated stay amount: "+estimate,
+          "Check-in: "+arrival,"Check-out: "+departure,"Rooms requested: "+rooms,"Adults: "+adults,"Children: "+children,"Lead guest: "+name,"Mobile: "+phone,
+          email?"Email: "+email:"",special?"Special requests: "+special:"",
+          "","Please check live inventory, confirm the final rate and send me a booking reference. This request is pending and is not confirmed until Accuotel Hotels sends written confirmation."
+        ].filter(Boolean).join("\n");
+      }else{
+        message=["Hello Accuotel Hotels, I would like to enquire about a stay.","Hotel: "+hotel,"Guest name: "+name,"Mobile: "+phone,"Check-in: "+arrival,"Check-out: "+departure,"Guests: "+String(values.get("guests")||""),"Please confirm availability and booking details."].join("\n");
+      }
+      if(feedback)feedback.textContent=direct?"Opening WhatsApp with your booking request…":"Opening WhatsApp with your enquiry details…";
+      window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+    });
+  });
 
+  const heroImage=document.querySelector("[data-hero-slideshow]");
+  if(heroImage){
+    const slides=[
+      {name:"Accuotel Inn Lavish Villa",image:"assets/images/lavish-exterior.webp",position:"center 52%"},
+      {name:"Accuotel Inn Saurabh",image:"assets/images/saurabh-exterior.webp",position:"center 38%"},
+      {name:"Accuotel Inn SVL",image:"assets/images/svl1.jpg",position:"center 50%"}
+    ];
+    const caption=document.querySelector("[data-hero-caption]");let active=Math.floor(Math.random()*slides.length);
+    slides.forEach(s=>{const img=new Image();img.src=s.image;});
+    const show=(i,immediate)=>{
+      const slide=slides[i],apply=()=>{heroImage.style.backgroundImage='url("'+slide.image+'")';heroImage.style.backgroundPosition=slide.position;heroImage.setAttribute("aria-label",slide.name);if(caption)caption.textContent=slide.name+" · Indore";heroImage.style.opacity="1";};
+      if(immediate)apply();else{heroImage.style.opacity="0";window.setTimeout(apply,300);}
+    };
+    show(active,true);
+    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)window.setInterval(()=>{active=(active+1)%slides.length;show(active,false);},6000);
+  }
 })();
