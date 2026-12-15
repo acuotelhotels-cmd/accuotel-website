@@ -181,3 +181,29 @@ h1 em,h2 em{color:var(--gold-light);font-style:normal}
 .booking-consent span{flex:1}
 @media(max-width:850px){.booking-page-layout{grid-template-columns:1fr}.booking-page-aside{padding-top:0}.booking-page-hero{padding:58px 0}.booking-page-hero .back-link{margin-bottom:32px}}
 @media(max-width:560px){.booking-page-hero{padding:44px 0}.booking-page-hero h1{font-size:48px}.direct-booking-form{padding:22px 18px}.property-actions{align-items:flex-start}.property-book-link{padding:8px 10px}}
+
+
+/* Guest-facing property tariffs and dynamic price estimate */
+.property-price{margin:12px 0 15px!important;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:11px!important}
+.property-price strong{color:var(--red);font-size:16px}
+.rate-section{background:#fff}
+.rate-layout{display:grid;grid-template-columns:.68fr 1.32fr;gap:clamp(28px,5vw,70px);align-items:start}
+.rate-heading h2{margin:0 0 14px;color:var(--navy);font:600 clamp(34px,4vw,48px)/1.12 var(--serif)}
+.rate-heading h2 em{color:var(--red);font-style:normal}
+.rate-heading>p:not(.eyebrow){color:var(--muted);font-size:13px;line-height:1.7}
+.rate-table-wrap{min-width:0}
+.rate-table{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--shadow);font-size:12px}
+.rate-table th{padding:14px 15px;text-align:left;background:var(--navy);color:#fff;font-size:10px;letter-spacing:.05em}
+.rate-table td{padding:14px 15px;border-bottom:1px solid var(--line);color:var(--ink)}
+.rate-table td:last-child{color:var(--red);font-weight:700;white-space:nowrap}
+.rate-footnote{margin:13px 0 18px;color:var(--muted);font-size:10px;line-height:1.7}
+.rate-on-request{padding:24px;background:#f6f5f1;border-left:3px solid var(--gold)}
+.rate-on-request strong{display:block;margin-bottom:8px;color:var(--navy);font:600 23px var(--serif)}
+.rate-on-request p{margin:0 0 18px;color:var(--muted);font-size:12px;line-height:1.7}
+.rate-live-panel{margin:2px 0 20px;padding:17px 18px;background:#f5f4f0;border-left:3px solid var(--gold)}
+.rate-live-label{display:block;margin-bottom:6px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.18em}
+.rate-live-panel strong{display:block;color:var(--navy);font:600 23px var(--serif)}
+.rate-live-panel p{margin:6px 0;color:var(--red);font-size:12px;font-weight:700}
+.rate-live-panel small{display:block;color:var(--muted);font-size:10px;line-height:1.65}
+@media(max-width:850px){.rate-layout{grid-template-columns:1fr}.rate-heading h2{font-size:40px}}
+@media(max-width:560px){.rate-table th,.rate-table td{padding:11px 9px;font-size:10px}.rate-table th{font-size:9px}}
