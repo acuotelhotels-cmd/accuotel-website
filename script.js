@@ -7,7 +7,7 @@
       "Deluxe": { "EP - Room only": 1100, "CP - Breakfast": 1350 },
       "Family": { "EP - Room only": 1500, "CP - Breakfast": 2100 }
     } },
-    "Accuotel Inn SVL": { rooms: { "Deluxe": { "Rate on request": null } } }
+    "Accuotel Inn SVL": { rooms: { "Standard": { "EP - Room only": 1200 }, "Family": { "EP - Room only": 1600 } }, occupancyRates: { "Standard": { "Single occupancy": 1100, "Double occupancy": 1200 }, "Family": { "Single occupancy": 1400, "Double occupancy": 1600 } }, extraPersonRate: 800 }
   };
   const formatINR = (n) => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
   const toDateString = (d) => [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
@@ -25,6 +25,10 @@
     const mealSelect=form.elements.namedItem("mealPlan");
     const rateLabel=form.querySelector("[data-rate-per-night]");
     const estimateLabel=form.querySelector("[data-rate-estimate]");
+    const occupancySelect=form.elements.namedItem("occupancy");
+    const extraPersonsSelect=form.elements.namedItem("extraPersons");
+    const occupancyFields=form.querySelector("[data-occupancy-fields]");
+    const extraPersonNote=form.querySelector("[data-extra-person-note]");
     if(checkin)checkin.min=todayString;
     if(checkout)checkout.min=todayString;
     const nightsCount=()=>{
@@ -38,7 +42,13 @@
       const first=document.createElement("option");first.value="";first.textContent=placeholder;first.disabled=true;first.selected=true;select.appendChild(first);
       values.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;select.appendChild(o);});
     };
-    const currentRate=()=>RATE_CONFIG[hotelSelect?.value||""]?.rooms?.[roomSelect?.value||""]?.[mealSelect?.value||""]??null;
+    const currentRate=()=>{
+      const config=RATE_CONFIG[hotelSelect?.value||""];
+      if(config?.occupancyRates) return config.occupancyRates[roomSelect?.value||""]?.[occupancySelect?.value||"Double occupancy"] ?? null;
+      return config?.rooms?.[roomSelect?.value||""]?.[mealSelect?.value||""] ?? null;
+    };
+    const currentExtraPersonRate=()=>RATE_CONFIG[hotelSelect?.value||""]?.extraPersonRate||0;
+    const currentExtraPersons=()=>Number(extraPersonsSelect?.value||0);
     const updatePrice=()=>{
       if(!direct)return;
       if(!hotelSelect?.value||!roomSelect?.value||!mealSelect?.value){
@@ -49,13 +59,18 @@
       const rate=currentRate();
       if(rate===null){
         if(rateLabel)rateLabel.textContent="Current rate on request";
-        if(estimateLabel)estimateLabel.textContent="Our team will quote the current SVL rate before confirming the booking.";
+        if(estimateLabel)estimateLabel.textContent="Our team will quote the current rate before confirming the booking.";
         return;
       }
-      if(rateLabel)rateLabel.textContent=formatINR(rate)+" / room / night";
+      const occupancy=occupancySelect?.value||"Double occupancy";
+      const extras=currentExtraPersons(),extraRate=currentExtraPersonRate();
+      if(rateLabel)rateLabel.textContent=formatINR(rate)+" / room / night"+(RATE_CONFIG[hotelSelect.value]?.occupancyRates?" ("+occupancy+")":"");
       const nights=nightsCount(),rv=String(form.elements.namedItem("rooms")?.value||"1"),rc=rv==="5+"?5:Number(rv);
-      if(nights>0){if(estimateLabel)estimateLabel.textContent="Estimated base total: "+formatINR(rate*nights*rc)+" for "+nights+" night(s), "+rv+" room(s). Final price is subject to team confirmation.";}
-      else if(estimateLabel)estimateLabel.textContent="Select check-in and check-out dates to calculate your estimated stay total.";
+      if(nights>0){
+        const base=rate*nights*rc,extra=extras*extraRate*nights*rc,total=base+extra;
+        const extraText=extra>0?" Includes "+formatINR(extra)+" extra-person charges.":"";
+        if(estimateLabel)estimateLabel.textContent="Estimated total: "+formatINR(total)+" for "+nights+" night(s), "+rv+" room(s)."+extraText+" Final price is subject to team confirmation.";
+      }else if(estimateLabel)estimateLabel.textContent="Select check-in and check-out dates to calculate your estimated stay total.";
     };
     const updateMeals=()=>{
       if(!direct||!hotelSelect||!roomSelect||!mealSelect)return;
@@ -66,7 +81,12 @@
     };
     const updateRooms=()=>{
       if(!direct||!hotelSelect||!roomSelect||!mealSelect)return;
-      const rooms=Object.keys(RATE_CONFIG[hotelSelect.value]?.rooms||{});
+      const config=RATE_CONFIG[hotelSelect.value];
+      const rooms=Object.keys(config?.rooms||{});
+      if(occupancyFields)occupancyFields.hidden=!config?.occupancyRates;
+      if(extraPersonNote)extraPersonNote.hidden=!config?.extraPersonRate;
+      if(occupancySelect)occupancySelect.value="Double occupancy";
+      if(extraPersonsSelect)extraPersonsSelect.value="0";
       setOpts(roomSelect,rooms,"Select a room category");setOpts(mealSelect,[],"Select room first");
       if(rooms.length===1)roomSelect.value=rooms[0];
       if(roomSelect.value)updateMeals();else updatePrice();
@@ -74,6 +94,7 @@
     if(direct&&hotelSelect){
       hotelSelect.addEventListener("change",updateRooms);
       roomSelect?.addEventListener("change",updateMeals);mealSelect?.addEventListener("change",updatePrice);
+      occupancySelect?.addEventListener("change",updatePrice);extraPersonsSelect?.addEventListener("change",updatePrice);
       form.elements.namedItem("rooms")?.addEventListener("change",updatePrice);
       if(hotelParam&&Array.from(hotelSelect.options).some(o=>o.value===hotelParam))hotelSelect.value=hotelParam;
       if(hotelSelect.value)updateRooms();
@@ -99,10 +120,14 @@
         if(!rooms||!category||!plan||!adults){if(feedback)feedback.textContent="Please complete room and guest details.";return;}
         if(values.get("bookingConsent")!=="yes"){if(feedback)feedback.textContent="Please confirm the booking request process.";return;}
         const rate=currentRate(),nights=nightsCount(),roomCount=rooms==="5+"?5:Number(rooms);
-        const rateText=rate===null?"Current rate to be quoted by Accuotel team":formatINR(rate)+" per room per night";
-        const estimate=rate===null||!nights?"To be quoted by Accuotel team":formatINR(rate*nights*roomCount)+" base estimate for "+nights+" night(s), "+rooms+" room(s)";
+        const occupancy=occupancySelect?.value||"Double occupancy";
+        const extraPersons=currentExtraPersons(),extraRate=currentExtraPersonRate();
+        const rateText=rate===null?"Current rate to be quoted by Accuotel team":formatINR(rate)+" per room per night"+(RATE_CONFIG[hotel]?.occupancyRates?" ("+occupancy+")":"");
+        const estimate=rate===null||!nights?"To be quoted by Accuotel team":formatINR((rate+extraPersons*extraRate)*nights*roomCount)+" estimated total for "+nights+" night(s), "+rooms+" room(s)";
         message=[
-          "DIRECT BOOKING REQUEST — ACCUOTEL HOTELS","Hotel: "+hotel,"Room category: "+category,"Meal plan: "+plan,"Rate: "+rateText,"Estimated stay amount: "+estimate,
+          "DIRECT BOOKING REQUEST — ACCUOTEL HOTELS","Hotel: "+hotel,"Room category: "+category,"Meal plan: "+plan,"Occupancy: "+occupancy,
+          "Extra persons per room: "+extraPersons,"Extra-person rate: "+(extraRate?formatINR(extraRate)+" per extra person per room per night":"As applicable / confirm with team"),
+          "Rate: "+rateText,"Estimated stay amount: "+estimate,
           "Check-in: "+arrival,"Check-out: "+departure,"Rooms requested: "+rooms,"Adults: "+adults,"Children: "+children,"Lead guest: "+name,"Mobile: "+phone,
           email?"Email: "+email:"",special?"Special requests: "+special:"",
           "","Please check live inventory, confirm the final rate and send me a booking reference. This request is pending and is not confirmed until Accuotel Hotels sends written confirmation."
